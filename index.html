@@ -278,6 +278,9 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
     renderThemeIcon();
   });
+  // Without a saved choice the page follows the system theme, so keep the icon in step
+  // when the OS switches between light and dark while the page is open.
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderThemeIcon);
   renderThemeIcon();
 
   // --- Signal toggles: on by default, persisted like the theme.
